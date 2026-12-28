@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Birthday Celebration ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    background:#100015;
+    color:white;
+    font-family:Poppins,sans-serif;
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(circle at 20% 20%,#ff008c55,transparent 35%),
+    radial-gradient(circle at 80% 80%,#7900ff55,transparent 35%),
+    linear-gradient(135deg,#100015,#24002f,#100015);
+}
+
+canvas {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:50;
+}
+
+nav {
+    position:sticky;
+    top:0;
+    z-index:30;
+    padding:18px 6%;
+    background:#100015dd;
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #ff62c655;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo {
+    color:#ff76c7;
+    font-family:"Great Vibes",cursive;
+    font-size:32px;
+}
+
+nav a {
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    margin-left:18px;
+}
+
+nav a:hover { color:#ffd16d; }
+
+.hero {
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:50px 15px;
+}
+
+.hero-content {
+    max-width:850px;
+}
+
+.small {
+    letter-spacing:5px;
+    color:#ffd16d;
+    font-size:13px;
+}
+
+h1 {
+    font-size:clamp(40px,9vw,90px);
+    font-weight:800;
+    margin:25px 0 5px;
+    background:linear-gradient(90deg,#ffd16d,#ff55bd,#fff,#ffd16d);
+    background-size:300%;
+    color:transparent;
+    background-clip:text;
+    -webkit-background-clip:text;
+    animation:shine 4s linear infinite;
+    filter:drop-shadow(0 0 15px #ff008c);
+}
+
+@keyframes shine {
+    to { background-position:300%; }
+}
+
+.script {
+    font-family:"Great Vibes",cursive;
+    color:#ff91d0;
+    font-size:clamp(42px,7vw,70px);
+    text-shadow:0 0 20px #ff008c;
+}
+
+#typing {
+    min-height:60px;
+    font-size:18px;
+    color:#ffe2f3;
+    margin:20px auto;
+    line-height:1.8;
+}
+
+.cake {
+    font-size:110px;
+    margin:20px;
+    cursor:pointer;
+    display:inline-block;
+    animation:bounce 2s infinite;
+    filter:drop-shadow(0 0 25px #ff008c);
+}
+
+@keyframes bounce {
+    50% { transform:translateY(-20px) rotate(5deg); }
+}
+
+button {
+    border:none;
+    border-radius:50px;
+    padding:14px 28px;
+    margin:10px;
+    color:white;
+    background:linear-gradient(90deg,#ff008c,#8c00ff);
+    box-shadow:0 0 25px #ff008c88;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.4s;
+}
+
+button:hover {
+    transform:scale(1.08);
+    box-shadow:0 0 35px #ff008c;
+}
+
+section {
+    padding:75px 7%;
+    text-align:center;
+}
+
+.section-title {
+    font-family:"Great Vibes",cursive;
+    color:#ff88d0;
+    font-size:55px;
+    margin-bottom:35px;
+    text-shadow:0 0 20px #ff008c;
+}
+
+.cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.card {
+    padding:30px 20px;
+    background:#ffffff10;
+    border:1px solid #ff70c877;
+    border-radius:22px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 20px #ff008c22;
+    transition:.4s;
+}
+
+.card:hover {
+    transform:translateY(-10px);
+    box-shadow:0 0 30px #ff008c77;
+}
+
+.emoji { font-size:48px; }
+
+.card h3 {
+    color:#ffd16d;
+    margin:12px;
+}
+
+.card p {
+    color:#efd6e9;
+    line-height:1.8;
+    font-size:14px;
+}
+
+/* OPEN CLOSE CARDS */
+
+.details {
+    max-width:650px;
+    margin:18px auto;
+    text-align:left;
+    background:#ffffff0d;
+    border:1px solid #ff6bc777;
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.details button {
+    width:100%;
+    margin:0;
+    border-radius:0;
+    text-align:left;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:transparent;
+    box-shadow:none;
+    padding:20px;
+}
+
+.details button:hover {
+    transform:none;
+    background:#ff008c22;
+}
+
+.details-content {
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    padding:0 22px;
+    transition:max-height .7s ease, opacity .5s ease, padding .5s ease;
+}
+
+.details.active .details-content {
+    max-height:350px;
+    opacity:1;
+    padding:15px 22px 25px;
+}
+
+.arrow {
+    transition:.4s;
+}
+
+.details.active .arrow {
+    transform:rotate(180deg);
+}
+
+.details-content p {
+    color:#ffe0f3;
+    line-height:2;
+}
+
+/* PHOTO */
+
+.photo-box {
+    max-width:320px;
+    margin:auto;
+    padding:12px;
+    border:2px solid #ff70c8;
+    border-radius:25px;
+    box-shadow:0 0 30px #ff008c77;
+}
+
+.photo-box img {
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:17px;
+}
+
+.photo-box p {
+    color:#ffd16d;
+    margin:12px;
+}
+
+/* GIFT */
+
+.gift {
+    font-size:110px;
+    cursor:pointer;
+    display:inline-block;
+    animation:shake 2s infinite;
+}
+
+@keyframes shake {
+    25% { transform:rotate(-10deg); }
+    75% { transform:rotate(10deg); }
+}
+
+#giftMessage {
+    display:none;
+    max-width:600px;
+    margin:25px auto;
+    padding:25px;
+    color:#ffd16d;
+    font-family:"Great Vibes",cursive;
+    font-size:35px;
+    line-height:1.6;
+    border:1px solid #ff70c8;
+    border-radius:20px;
+    background:#ff008c18;
+    box-shadow:0 0 30px #ff008c66;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity:0;
+    transform:translateY(60px);
+    transition:opacity 1s ease,transform 1s ease;
+}
+
+.reveal.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+footer {
+    padding:35px 15px;
+    text-align:center;
+    color:#ff9bd5;
+    border-top:1px solid #ff70c855;
+    line-height:2;
+}
+
+.floating {
+    position:fixed;
+    bottom:-50px;
+    pointer-events:none;
+    z-index:5;
+    animation:floatUp 8s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@media(max-width:650px) {
+    nav {
+        flex-direction:column;
+        gap:12px;
+    }
+    nav a { margin:0 6px; }
+    section { padding:55px 5%; }
+    .section-title { font-size:43px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<nav>
+    <div class="logo">♡ Birthday Queen</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#wishes">Wishes</a>
+        <a href="#memories">Memories</a>
+        <a href="#surprise">Surprise</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="small">✨ TODAY IS MY SPECIAL DAY ✨</div>
+
+        <h1 id="title"></h1>
+
+        <div class="script" id="subtitle"></div>
+
+        <p id="typing"></p>
+
+        <div class="cake" onclick="blowCake()" id="cake">🎂</div>
+
+        <p style="color:#ffd16d" id="cakeText">
+            Click the cake and make a wish! ✨
+        </p>
+
+        <br>
+
+        <button onclick="celebrate()">
+            🎉 Celebrate My Birthday
+        </button>
+
+        <button onclick="toggleMusic()" id="musicBtn">
+            🎵 Play Music
+        </button>
+
+    </div>
+</div>
+
+<!-- WISHES -->
+
+<section id="wishes" class="reveal">
+    <h2 class="section-title">My Birthday Wishes 💗</h2>
+
+    <div class="cards">
+
+        <div class="card reveal">
+            <div class="emoji">🌸</div>
+            <h3>Good Health</h3>
+            <p>May my life be full of happiness, peace and beautiful moments.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="emoji">👑</div>
+            <h3>Big Success</h3>
+            <p>May every dream come true through my hard work and dedication.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="emoji">💖</div>
+            <h3>Endless Love</h3>
+            <p>May my heart always be surrounded by love and positivity.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="emoji">🦋</div>
+            <h3>Beautiful Life</h3>
+            <p>May I keep growing, smiling and becoming stronger every day.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- MEMORIES -->
+
+<section id="memories" class="reveal">
+    <h2 class="section-title">Beautiful Memories 📸</h2>
+
+    <div class="photo-box">
+        <img id="myPhoto"
+        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+        alt="Birthday photo">
+        <p>👑 The Birthday Queen 👑</p>
+    </div>
+
+    <input type="file" accept="image/*"
+    onchange="uploadPhoto(event)"
+    style="margin:20px;color:white">
+</section>
+
+<!-- MY CHAPTER -->
+
+<section class="reveal">
+    <h2 class="section-title">My New Chapter 🌷</h2>
+
+    <div class="details">
+        <button onclick="toggleCard(this)">
+            ✨ My New Dreams <span class="arrow">⌄</span>
+        </button>
+        <div class="details-content">
+            <p>
+                Dream bigger. Work harder. Believe in myself.
+                My future is full of possibilities! 💫
+            </p>
+        </div>
+    </div>
+
+    <div class="details">
+        <button onclick="toggleCard(this)">
+            👑 My Strength <span class="arrow">⌄</span>
+        </button>
+        <div class="details-content">
+            <p>
+                I am strong, I am capable, and I am proud
+                of how far I have come. ❤️
+            </p>
+        </div>
+    </div>
+
+    <div class="details">
+        <button onclick="toggleCard(this)">
+            💕 My Happiness <span class="arrow">⌄</span>
+        </button>
+        <div class="details-content">
+            <p>
+                Choosing happiness, loving myself,
+                enjoying little moments and making beautiful memories. 🌸
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SURPRISE -->
+
+<section id="surprise" class="reveal">
+    <h2 class="section-title">A Special Surprise 🎁</h2>
+
+    <div class="gift" onclick="openGift()" id="gift">🎁</div>
+
+    <p style="color:#ffc2e5">
+        Click the gift to open your birthday surprise!
+    </p>
+
+    <div id="giftMessage"></div>
+
+    <button onclick="openGift()">Open My Gift 💝</button>
+</section>
+
+<!-- END -->
+
+<section class="reveal">
+    <div class="script">Cheers to Me! ❤️</div>
+
+    <h2 style="color:#ffd16d;margin:20px">
+        HAPPY BIRTHDAY TO ME!
+    </h2>
+
+    <p style="line-height:2;color:#efd6e9">
+        May I always shine brighter,<br>
+        dream bigger and smile wider.<br>
+        My best days are still ahead! 🦋
+    </p>
+
+    <button onclick="celebrate()">One More Celebration 🎊</button>
+</section>
+
+<footer>
+    Made with ❤️ and lots of love<br>
+    My Special Birthday Celebration<br>
+    Keep Smiling • Keep Shining • Stay Blessed ✨
+</footer>
+
+<script>
+
+// TYPEWRITER EFFECT
+
+function typeText(element, text, speed, callback) {
+    let i = 0;
+    element.innerHTML = "";
+
+    function write() {
+        if(i < text.length) {
+            element.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+            i++;
+            setTimeout(write, speed);
+        } else if(callback) {
+            callback();
+        }
+    }
+    write();
+}
+
+// HERO TEXT ANIMATION
+
+window.addEventListener("load", () => {
+
+    typeText(
+        document.getElementById("title"),
+        "HAPPY BIRTHDAY",
+        110,
+        () => {
+            typeText(
+                document.getElementById("subtitle"),
+                "To Me! ❤️",
+                130,
+                () => {
+                    typeText(
+                        document.getElementById("typing"),
+                        "Today is all about me! 💗\nA new year, new dreams, new memories\nand endless happiness! ✨",
+                        45
+                    );
+                }
+            );
+        }
+    );
+
+});
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, {threshold:0.15});
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+// OPEN AND CLOSE CARDS
+
+function toggleCard(button) {
+    const card = button.parentElement;
+    card.classList.toggle("active");
+}
+
+// PHOTO UPLOAD
+
+function uploadPhoto(event) {
+    let file = event.target.files[0];
+
+    if(file) {
+        document.getElementById("myPhoto").src =
+        URL.createObjectURL(file);
+    }
+}
+
+// CAKE
+
+let candleOff = false;
+
+function blowCake() {
+    let cake = document.getElementById("cake");
+    let message = document.getElementById("cakeText");
+
+    candleOff = !candleOff;
+
+    cake.innerHTML = candleOff ? "🍰" : "🎂";
+
+    message.innerHTML = candleOff
+    ? "Your beautiful wish is on its way! 💖"
+    : "Make another wish! ✨";
+
+    if(candleOff) celebrate();
+}
+
+// GIFT TYPEWRITER
+
+function openGift() {
+    let box = document.getElementById("giftMessage");
+
+    box.style.display = "block";
+    document.getElementById("gift").innerHTML = "💝";
+
+    typeText(
+        box,
+        "You are special. You are beautiful. You are strong. Never stop believing in yourself. You deserve every happiness in this world! ❤️ Happy Birthday To Me! 👑",
+        55
+    );
+
+    celebrate();
+}
+
+// FLOATING HEARTS
+
+function createFloating() {
+    let item = document.createElement("div");
+    item.className = "floating";
+
+    let icons = ["💖","💕","✨","🌸","🦋","⭐"];
+
+    item.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+    item.style.left = Math.random()*100 + "vw";
+    item.style.fontSize = (18 + Math.random()*25) + "px";
+    item.style.animationDuration = (5 + Math.random()*5) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(),10000);
+}
+
+setInterval(createFloating,450);
+
+// CONFETTI
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+let running = false;
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+function celebrate() {
+
+    for(let i=0;i<250;i++) {
+        pieces.push({
+            x:Math.random()*canvas.width,
+            y:-Math.random()*canvas.height,
+            size:Math.random()*8+3,
+            speed:Math.random()*5+2,
+            color:["#ff008c","#ffd700","#fff","#a855f7","#ff69b4"][Math.floor(Math.random()*5)],
+            rotation:Math.random()*360
+        });
+    }
+
+    if(!running) {
+        running = true;
+        draw();
+    }
+}
+
+function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.rotation*Math.PI/180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+        ctx.restore();
+
+        p.y += p.speed;
+        p.rotation += 5;
+    });
+
+    pieces = pieces.filter(p => p.y < canvas.height+20);
+
+    if(pieces.length) {
+        requestAnimationFrame(draw);
+    } else {
+        running = false;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+}
+
+// BIRTHDAY TUNE
+
+let audio;
+let musicTimer;
+let musicPlaying = false;
+
+function toggleMusic() {
+
+    if(musicPlaying) {
+        clearInterval(musicTimer);
+        musicPlaying = false;
+        document.getElementById("musicBtn").innerHTML = "🎵 Play Music";
+        return;
+    }
+
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+
+    const notes = [523,523,587,523,698,659,523,523,587,523,784,698,523,523,1046,880,698,659,587];
+    let index = 0;
+
+    function play() {
+        if(!musicPlaying) return;
+
+        let oscillator = audio.createOscillator();
+        let gain = audio.createGain();
+
+        oscillator.frequency.value = notes[index % notes.length];
+        oscillator.type = "sine";
+
+        gain.gain.setValueAtTime(0.08,audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.4);
+
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+
+        oscillator.start();
+        oscillator.stop(audio.currentTime+0.4);
+
+        index++;
+    }
+
+    musicPlaying = true;
+    play();
+    musicTimer = setInterval(play,450);
+
+    document.getElementById("musicBtn").innerHTML = "⏸ Pause Music";
+}
+
+</script>
+
+</body>
+</html>

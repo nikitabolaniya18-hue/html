@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <title>Gujarati Food & Recipe</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8ed;
+        }
+
+        
+header {
+    background-color: #9c2929;
+    color: white;
+    text-align: right;
+    padding: 25px;
+    position: relative;
+    min-height: 170px;
+}
+
+header .site-logo {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+        nav {
+            background-color: #572020;
+            text-align: center;
+            padding: 18px;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            margin: 15px;
+            font-size: 17px;
+        }
+
+        nav a:hover {
+            color: orange;
+        }
+
+        section {
+            padding: 40px 6%;
+            scroll-margin-top: 55px;
+        }
+
+        .hero {
+            height: 400px;
+            background-image: linear-gradient(#0005,#0005),
+            url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1400");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin: 15px;
+        }
+
+        .title {
+            text-align: center;
+            color: #9c2929;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #0002;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: #9c2929;
+            padding: 15px;
+        }
+
+        .card p {
+            padding: 0 15px 18px;
+        }
+
+        .recipe {
+            background: white;
+            margin: 20px auto;
+            padding: 25px;
+            max-width: 850px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #0002;
+        }
+
+        .recipe img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .recipe h2 {
+            color: #9c2929;
+            margin: 18px 0;
+        }
+
+        .recipe li {
+            margin: 12px 25px;
+        }
+
+        .about {
+            background-color: #fff0d9;
+            text-align: center;
+            line-height: 2;
+            border-radius: 12px;
+        }
+
+        .contact {
+            background-color: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        .contact button {
+            background-color: #9c2929;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #572020;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width:600px) {
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+            .hero h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<header>
+
+    <img src="images/logo.png"
+         class="site-logo"
+         alt="Gujarati Rasoi Logo">
+
+    <h1>સ્વાદસંસ્કૃતિ</h1>
+    <br></br>
+    
+    <h3>એક વાર ચાખશો, તો વારંવાર ખાશો! 😋</h3>
+    <br/>
+
+    
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="recipe.html">Recipes</a>
+    <a href="#thali">Gujarati Thali</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="hero">
+    <div>
+        <h2>Welcome to Gujarati Rasoi</h2>
+        <p>ગુજરાતી ભોજનનો અદ્ભુત સ્વાદ માણો!</p>
+    </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes">
+
+    <h2 class="title">🍴 Gujarati Special Recipes</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="images\dhokala.jpg">
+            <h3>ઢોકળા</h3>
+            <p>સોફ્ટ અને સ્વાદિષ્ટ ગુજરાતી નાસ્તો.</p>
+        </div>
+
+        <div class="card">
+            <img src="images\thepla.jpg">
+            <h3>થેપલા</h3>
+            <p>મેથીના સ્વાદિષ્ટ થેપલા.</p>
+        </div>
+
+        <div class="card">
+            <img src="images\undhiyu.jpg">
+            <h3>ઉંધીયું</h3>
+            <p>પરંપરાગત ગુજરાતી શાક.</p>
+        </div>
+
+        <div class="card">
+            <img src="images\kadhi.jpg">
+            <h3>ગુજરાતી કઢી</h3>
+            <p>મીઠી અને ખાટી કઢી.</p>
+        </div>
+
+        <div class="card">
+            <img src="images\shrikhand.jpg">
+            <h3>શ્રીખંડ</h3>
+            <p>મીઠી અને સ્વાદિષ્ટ મીઠાઈ.</p>
+        </div>
+
+        <div class="card">
+            <img src="images\khandavi1.jpg">
+            <h3>ખાંડવી</h3>
+            <p>ગુજરાતી ફેમસ નાસ્તો.</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- GUJARATI THALI -->
+<section id="thali">
+
+    <h2 class="title">🍱 Traditional Gujarati Thali</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="images\gujaratithali.jpg">
+            <h3>ગુજરાતી થાળી</h3>
+            <p>રોટલી, દાળ, ભાત, શાક અને મીઠાઈ.</p>
+        </div>
+
+        <div class="card">
+            <img src="images\dalbhat.jpg">
+            <h3>દાળ ભાત</h3>
+            <p>સ્વાદિષ્ટ ગુજરાતી દાળ અને ભાત.</p>
+        </div>
+
+        <div class="card">
+            <img src="images\sakrotali.png">
+            <h3>શાક રોટલી</h3>
+            <p>ઘર જેવું ગુજરાતી ભોજન.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- RECIPE DETAILS -->
+<section>
+
+    <h2 class="title">👩‍🍳 Recipe Details</h2>
+
+    <div class="recipe">
+
+        <img src="images\dhokala.jpg">
+
+        <h2>ઢોકળા બનાવવાની રીત</h2>
+
+        <h3>સામગ્રી:</h3>
+
+        <ul>
+            <li>1 કપ ચણાનો લોટ</li>
+            <li>અડધો કપ દહીં</li>
+            <li>આદુ મરચાંની પેસ્ટ</li>
+            <li>મીઠું સ્વાદ અનુસાર</li>
+            <li>ખાંડ અને ઈનો</li>
+            <li>રાઈ અને લીલા મરચાં</li>
+        </ul>
+
+        <h2>બનાવવાની રીત:</h2>
+
+        <ol>
+            <li>ચણાનો લોટ અને દહીં મિક્સ કરો.</li>
+            <li>આદુ મરચાંની પેસ્ટ અને મીઠું ઉમેરો.</li>
+            <li>ઈનો ઉમેરી બેટર તૈયાર કરો.</li>
+            <li>15 થી 20 મિનિટ સ્ટીમ કરો.</li>
+            <li>રાઈનો વઘાર કરીને સર્વ કરો.</li>
+        </ol>
+    <audio controls>
+        <source src="audio\ઢોકળા બનાવવાની રીત.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+
+    </div>
+
+    <div class="recipe">
+
+        <img src="images\thepla.jpg">
+
+        <h2>મેથીના થેપલા</h2>
+
+        <h3>સામગ્રી:</h3>
+
+        <ul>
+            <li>2 કપ ઘઉંનો લોટ</li>
+            <li>1 કપ મેથી</li>
+            <li>હળદર અને મરચું</li>
+            <li>દહીં અને મીઠું</li>
+            <li>તેલ</li>
+        </ul>
+
+        <h2>બનાવવાની રીત:</h2>
+
+        <ol>
+            <li>લોટમાં મેથી અને મસાલા ઉમેરો.</li>
+            <li>દહીં અને તેલ ઉમેરી લોટ બાંધો.</li>
+            <li>થેપલા વણી લો.</li>
+            <li>તવા પર બંને બાજુ શેકો.</li>
+            <li>દહીં સાથે સર્વ કરો.</li>
+        </ol>
+    <audio controls>
+        <source src="audio\મેથીના થેપલા.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+    </div>
+    <div class="recipe">
+
+        <img src="images\khandavi1.jpg">
+
+        <h2>ખાંડવી</h2>
+
+        <h3>સામગ્રી (Ingredients)</h3>
+
+        <ul>
+            <li>1 કપ ચણાનો લોટ</li>
+            <li>1 કપ ચણાનો લોટ</li>
+            <li>હળદર અને મીઠું</li>
+            <li>આદુ-મરચાંની પેસ્ટ</li>
+            <li>રાઈ અને તલ</li>
+            <li>કોથમીર અને નાળિયેર</li>
+        </ul>
+
+        <h2>બનાવવાની રીત:</h2>
+
+        <ol>
+             <li>ચણાનો લોટ અને છાશ મિક્સ કરો.</li>
+            <li>હળદર, મીઠું અને પેસ્ટ ઉમેરો.</li>
+            <li>ધીમા તાપે સતત હલાવતા પકાવો.</li>
+            <li>મિશ્રણ થાળીમાં પાતળું પાથરો.</li>
+            <li>ઠંડું થયા પછી લાંબી પટ્ટીઓ કાપો.</li>
+            <li>પટ્ટીઓને રોલ વાળી લો.</li>
+            <li>વઘાર કરીને કોથમીર અને નાળિયેર ઉમેરો.</li>
+        </ol>
+    <audio controls>
+        <source src="audio\ખાંડવી.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    </div>
+
+    <div class="recipe">
+
+        <img src="images\shrikhand.jpg">
+
+        <h2>શ્રીખંડ બનાવવાની રીત</h2>
+
+        <h3>સામગ્રી:</h3>
+
+        <ul>
+            <li>2 કપ ઘટ્ટ દહીં</li>
+            <li>અડધો કપ ખાંડ</li>
+            <li>અડધી ચમચી એલચી પાઉડર</li>
+            <li>થોડાં કેસરનાં તાંતણા</li>
+            <li>બદામ</li>
+            <li>પિસ્તા</li>
+        </ul>
+
+        <h2>બનાવવાની રીત:</h2>
+
+        <ol>
+            <li>દહીંને કપડામાં બાંધી તેનું પાણી કાઢી લો..</li>
+            <li>ઘટ્ટ દહીંમાં ખાંડ ઉમેરી બરાબર ફેંટો.</li>
+            <li>તેમાં એલચી પાઉડર અને કેસર ઉમેરો</li>
+            <li>બદામ અને પિસ્તાની કતરણ ઉમેરો.</li>
+            <li>થોડા સમય માટે ફ્રિજમાં ઠંડું થવા દો</li>
+            <li>સ્વાદિષ્ટ શ્રીખંડ તૈયાર!</li>
+        </ol>
+    <audio controls>
+        <source src="audio\શ્રીખંડ.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+    </div>
+    <div class="recipe">
+
+        <img src="images\undhiyu.jpg">
+
+        <h2>ઉંધીયું બનાવવાની રીત</h2>
+
+        <h3>સામગ્રી:</h3>
+
+        <ul>
+            <li>સુરતી પાપડી</li>
+            <li>રીંગણ</li>
+            <li>બટાકા</li>
+            <li>રતાળુ</li>
+            <li>મેથીના મુઠિયા</li>
+            <li>લીલું લસણ</li>
+            <li>તેલ અને મસાલા </li>
+        </ul>
+
+        <h2>બનાવવાની રીત:</h2>
+
+        <ol>
+            <li>સૌપ્રથમ બધાં શાકભાજી ધોઈને સમારી લો..</li>
+            <li>લીલા મસાલાની પેસ્ટ તૈયાર કરો.</li>
+            <li>કડાઈમાં તેલ ગરમ કરીને મસાલો સાંતળો.</li>
+            <li>શાકભાજી અને મુઠિયા ઉમેરો.</li>
+            <li>થોડું પાણી નાખીને ઢાંકણ બંધ કરી ધીમા તાપે પકાવો.</li>
+            <li>ગરમાગરમ ઉંધીયું તૈયાર!</li>
+        </ol>
+        <h4>🔊 રેસીપી સાંભળો</h4>
+
+    <audio controls>
+        <source src="audio/luvvoice.com-20261221-E1Px8D.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+
+    </div>
+    <div class="recipe">
+
+        <img src="images\kadhi.jpg">
+
+        <h2>કઢી બનાવવાની રીત</h2>
+
+        <h3>સામગ્રી:</h3>
+
+        <ul>
+            <li>1 કપ દહીં</li>
+            <li>2 ચમચી ચણાનો લોટ</li>
+            <li>2 કપ પાણી</li>
+            <li>1 ચમચી ગોળ</li>
+            <li>આદુ-મરચાંની પેસ્ટ</li>
+            <li>મીઠું અને હળદર</li>
+            <li>રાઈ, જીરું અને લીમડો</li>
+        </ul>
+
+        <h2>બનાવવાની રીત:</h2>
+
+        <ol>
+            <li>દહીંમાં ચણાનો લોટ અને પાણી મિક્સ કરો.</li>
+            <li>તેમાં ગોળ, મીઠું અને હળદર ઉમેરો.</li>
+            <li>કડાઈમાં ઘી ગરમ કરી રાઈ, જીરું અને લીમડાનો વઘાર કરો..</li>
+            <li>તેમાં દહીંનું મિશ્રણ ઉમેરો.</li>
+            <li>ધીમા તાપે ઉકળવા દો અને વચ્ચે હલાવતા રહો.</li>
+            <li>ગરમાગરમ ગુજરાતી કઢી તૈયાર!</li>
+        </ol>
+        <h4>🔊 રેસીપી સાંભળો</h4>
+
+    <audio controls>
+        <source src="audio\luvvoice.com-20261221-QT4scU.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    </div>
+</section>
+
+
+
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2 class="title">❤️ About Us</h2>
+
+    <div class="about">
+
+        <h2>ગુજરાતી રસોઈમાં આપનું સ્વાગત છે!</h2>
+
+        <p>
+            ગુજરાતી રસોઈ એ સ્વાદ, પરંપરા અને સંસ્કૃતિનું સુંદર
+            મિશ્રણ છે. અમારી વેબસાઇટ પર તમને વિવિધ ગુજરાતી
+            વાનગીઓની સામગ્રી અને બનાવવાની રીત મળશે.
+        </p>
+
+        <h3>Our Special Features</h3>
+
+        <p>✔ Traditional Gujarati Food</p>
+        <p>✔ Easy Recipes</p>
+        <p>✔ Homemade Food</p>
+        <p>✔ Delicious Sweets</p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <h2 class="title">📞 Contact Us: 9328702480</h2>
+
+    <div class="contact">
+
+        <h2>Send Your Feedback ❤️</h2>
+
+        <form action="#" method="post">
+
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Email</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>Message</label>
+            <textarea rows="5" placeholder="Write your message"></textarea>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <h2>🍽️ ગુજરાતી રસોઈ</h2>
+    <p>Made with ❤️ for Gujarati Food Lovers</p>
+</footer>
+
+</body>
+</html>
