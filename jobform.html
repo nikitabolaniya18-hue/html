@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Job application form</title>
+</head>
+<body align="center" bgcolor="lightblue">
+    <h3 style="background-color: aqua;font-size: xx-large;">Job Application Form</h3>
+    <form>
+        
+        <fieldset style="font-size:large;">
+            <legend style="font-size: x-large;">Personal Details</legend>
+            Full Name:
+            <input type="text" placeholder="Enter your name">
+            <br></br>
+            Email:
+            <input type="email" placeholder="Enter your email">
+            <br></br>
+            Mobile:
+            <input type="tel" placeholder="enter your Mobile number">
+            <br></br>
+            Gender:
+            <input type="radio" name="Gender">Male
+            <input type="radio" name="Gender">Female
+        </fieldset>
+        <br></br>
+        <fieldset style="font-size:large;">
+            <legend style="font-size: x-large;">Job Details</legend>
+            <select>
+            Select Job
+            <optgroup label="IT JOB">
+                <option>Web Developer</option>
+                <option>Software Developer</option>
+            </optgroup>
+            <optgroup label="DESIGN JOB">
+                <option>Graphic Designer</option>
+                <option>UI Designer</option>
+            </optgroup>
+            </select>
+            <br></br>
+            Skills:
+            <input type="checkbox"> HTML
+            <input type="checkbox"> CSS
+            <input type="checkbox"> PHP
+
+            <br></br>
+
+            Upload Resume:
+            <input type="file">
+            
+        </fieldset >
+        <br></br>
+        <fieldset style="font-size:xx-large;">
+        <input type="submit" value="Apply Now" style="font-size:large;color: brown;">
+        <input type="reset" value="Reset" style="font-size:large;color: brown;">
+        </fieldset>
+    </form>
+</body>
+</html>
